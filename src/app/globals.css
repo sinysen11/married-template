@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────── */
+@theme {
+  --color-gold: #c6a15b;
+  --color-gold-light: #e8d3a2;
+  --color-gold-pale: #f3e7c9;
+  --color-gold-dark: #9a773a;
+  --color-gold-deep: #765a28;
+  --color-ivory: #fffdf5;
+  --color-cream: #f8f3e9;
+  --color-cream-deep: #efe5d2;
+  --color-rose: #d9a6a0;
+  --color-rose-deep: #b5776f;
+  --color-cocoa: #493b2c;
+  --color-cocoa-soft: #6f5d48;
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 1px 2px rgb(73 59 44 / 0.05), 0 12px 40px -12px rgb(73 59 44 / 0.18);
+  --shadow-gold: 0 10px 30px -10px rgb(154 119 58 / 0.55);
+}
+
+@theme inline {
+  --font-sans: var(--font-battambang-src), var(--font-cormorant-src), system-ui, sans-serif;
+  --font-moul: var(--font-moul-src), var(--font-cormorant-src), serif;
+  --font-koulen: var(--font-koulen-src), sans-serif;
+  --font-battambang: var(--font-battambang-src), sans-serif;
+  --font-serif: var(--font-cormorant-src), "Times New Roman", serif;
+  --font-script: var(--font-pinyon-src), cursive;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-cream);
+}
+
+body {
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  line-height: 1.9; /* Khmer stacked consonants need generous leading */
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgb(255 253 245 / 0.9), transparent 60%),
+    radial-gradient(900px 500px at 110% 20%, rgb(217 166 160 / 0.12), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.17 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgb(198 161 91 / 0.3);
+  color: var(--color-cocoa);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Khmer headings: never add letter-spacing to Khmer, it breaks clusters. */
+.font-moul {
+  line-height: 1.75;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.font-koulen {
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* ── Surfaces ──────────────────────────────────────────────── */
+@utility paper {
+  background-color: var(--color-ivory);
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.65), transparent 40%, rgb(243 231 201 / 0.35) 70%, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Silk sheen: soft diagonal light bands */
+@utility silk {
+  background-image:
+    linear-gradient(115deg, transparent 20%, rgb(255 255 255 / 0.45) 32%, transparent 44%),
+    linear-gradient(115deg, transparent 55%, rgb(255 255 255 / 0.3) 64%, transparent 72%);
+}
+
+/* ── Gold text with shimmer ───────────────────────────────── */
+@utility text-gold {
+  background-image: linear-gradient(
+    100deg,
+    #8a6a30 0%,
+    #b8924c 20%,
+    #e9d39d 38%,
+    #c6a15b 50%,
+    #f4e4b8 62%,
+    #a98540 80%,
+    #8a6a30 100%
+  );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Extra padding keeps tall Khmer glyphs inside the clipped area */
+  padding-block: 0.12em;
+}
+
+.shimmer {
+  animation: kh-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes kh-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Light sweep across a surface */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 248 225 / 0.55) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: kh-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes kh-sheen {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── Particles & petals ───────────────────────────────────── */
+.kh-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff6dc 0%, #e8cf8f 45%, rgb(198 161 91 / 0) 75%);
+  box-shadow: 0 0 6px 1px rgb(232 207 143 / 0.55);
+  opacity: 0;
+  animation-name: kh-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+@keyframes kh-float {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: var(--o, 0.6); }
+  50% { transform: translate3d(var(--dx, 20px), -50px, 0) scale(1); }
+  80% { opacity: var(--o, 0.6); }
+  100% { transform: translate3d(0, -110px, 0) scale(0.6); opacity: 0; }
+}
+
+.kh-petal-fall {
+  position: absolute;
+  top: -40px;
+  animation-name: kh-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes kh-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(100svh + 80px), 0); }
+}
+.kh-petal-sway {
+  animation-name: kh-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+@keyframes kh-sway {
+  from { transform: translateX(calc(var(--sway, 20px) * -1)) rotate(0deg); }
+  to { transform: translateX(var(--sway, 20px)) rotate(var(--spin, 180deg)); }
+}
+
+/* ── Misc keyframes ───────────────────────────────────────── */
+.slow-spin {
+  animation: kh-spin 120s linear infinite;
+}
+@keyframes kh-spin {
+  to { transform: rotate(360deg); }
+}
+
+.seal-glow {
+  animation: kh-seal-glow 2.8s ease-in-out infinite;
+}
+@keyframes kh-seal-glow {
+  0%, 100% { filter: drop-shadow(0 4px 6px rgb(107 45 42 / 0.35)) drop-shadow(0 0 0 rgb(244 228 184 / 0)); }
+  50% { filter: drop-shadow(0 4px 8px rgb(107 45 42 / 0.4)) drop-shadow(0 0 14px rgb(244 214 150 / 0.85)); }
+}
+
+.pulse-ring {
+  animation: kh-pulse-ring 2.6s ease-out infinite;
+}
+@keyframes kh-pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* Hide the scrollbar of horizontal strips while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kh-motion { display: none; }
+  .shimmer,
+  .sheen::after,
+  .slow-spin,
+  .seal-glow,
+  .pulse-ring {
+    animation: none !important;
+  }
+}
